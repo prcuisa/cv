@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
     <meta
       name="description"
-      content="Portfolio of Ecsa Ahcri Pracasa — Product Engineer. Builds web products, internal tools, and AI-assisted automation across digital banking, analytics, and IoT."
+      content="Portfolio of Ecsa Ahcri Pracasa, product engineer. Builds web products, internal tools, and AI-assisted automation across digital banking, analytics, and IoT."
     />
     <title>Ecsa Ahcri Pracasa | Product Engineer</title>
     <meta name="author" content="Ecsa Ahcri Pracasa" />
@@ -29,7 +29,7 @@
     <meta property="og:title" content="Ecsa Ahcri Pracasa | Product Engineer" />
     <meta
       property="og:description"
-      content="Portfolio of Ecsa Ahcri Pracasa — Product Engineer. Digital banking at Bank Mandiri, PRCUISA products, analytics, IoT, and AI workflows."
+      content="Portfolio of Ecsa Ahcri Pracasa, product engineer. Digital banking at Bank Mandiri, PRCUISA products, analytics, IoT, and AI workflows."
     />
     <meta property="og:url" content="https://cv.prcuisa.com/" />
     <meta
@@ -43,14 +43,14 @@
     <meta name="twitter:title" content="Ecsa Ahcri Pracasa | Product Engineer" />
     <meta
       name="twitter:description"
-      content="Product Engineer — Bank Mandiri digital ecosystem, PRCUISA products, analytics, IoT, and AI workflows."
+      content="Product engineer at Bank Mandiri: digital ecosystem, PRCUISA products, analytics, IoT, and AI workflows."
     />
     <meta
       name="twitter:image"
       content="https://raw.githubusercontent.com/prcuisa/cv/refs/heads/main/logo.png"
     />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&amp;display=swap"
       rel="stylesheet"
     />
     <script type="application/ld+json">
@@ -60,7 +60,7 @@
         "name": "Ecsa Ahcri Pracasa",
         "honorificSuffix": "M.Eng",
         "jobTitle": "Product Engineer",
-        "description": "Web & Technology Systems — digital banking, product operations, web engineering, analytics, embedded systems, IoT, and AI automation.",
+        "description": "Web and technology systems: digital banking, product operations, web engineering, analytics, embedded systems, IoT, and AI automation.",
         "email": "mailto:ecsa@live.co.uk",
         "url": "https://prcuisa.com",
         "sameAs": [
@@ -152,7 +152,7 @@
         z-index: 60;
         transform: scaleX(0);
         transform-origin: 0 50%;
-        background: linear-gradient(90deg, #009aa5, #22d3ee, #14b8a6);
+        background: linear-gradient(90deg, #009aa5, #5eead4, #14b8a6);
         pointer-events: none;
         will-change: transform;
       }
@@ -1837,6 +1837,222 @@
         .preloader-logo { clip-path: none; }
         #preloader { transition-duration: 0.001ms; }
       }
+
+      /* EDITORIAL LAYER: prcuisa.com palette, serif titles, one teal accent, quiet surfaces */
+      :root {
+        --paper: #f5f4f0;
+        --surface: #ffffff;
+        --ink: #1e2223;
+        --ink-2: #434242;
+        --muted: #5b5f5f;
+        --faint: #858987;
+        --rule: #e3e1da;
+        --rule-strong: #d1cec5;
+        --serif: 'Source Serif 4', 'Iowan Old Style', Georgia, serif;
+      }
+      html.dark {
+        --paper: #0d1314;
+        --surface: #141d1f;
+        --ink: #f5f4f0;
+        --ink-2: #dcdbd6;
+        --muted: #a9b1b0;
+        --faint: #7d8786;
+        --rule: rgba(0, 194, 204, 0.13);
+        --rule-strong: rgba(0, 194, 204, 0.24);
+        --accent: #00c2cc;
+      }
+      html,
+      body,
+      .dark\:bg-neutral-900,
+      html.dark body {
+        background-color: var(--paper) !important;
+      }
+      body {
+        color: var(--ink);
+      }
+      body::before {
+        display: none !important;
+      }
+      /* neutral text + borders */
+      .text-gray-900,
+      .text-gray-800,
+      html.dark .dark\:text-neutral-200,
+      html.dark .dark\:text-white {
+        color: var(--ink) !important;
+      }
+      .text-gray-600,
+      html.dark .dark\:text-neutral-400 {
+        color: var(--muted) !important;
+      }
+      .text-gray-500,
+      .text-gray-400,
+      html.dark .dark\:text-neutral-500 {
+        color: var(--faint) !important;
+      }
+      .border-gray-200,
+      html.dark .dark\:border-neutral-700 {
+        border-color: var(--rule) !important;
+      }
+      /* serif display type */
+      h1,
+      h2,
+      .nav-brand-text {
+        font-family: var(--serif) !important;
+        letter-spacing: -0.01em !important;
+      }
+      main h1 {
+        font-size: clamp(1.75rem, 5vw, 2.25rem) !important;
+        font-weight: 500 !important;
+        line-height: 1.1 !important;
+      }
+      main h2 {
+        font-size: 1.5rem !important;
+        font-weight: 600 !important;
+        line-height: 1.25 !important;
+      }
+      .nav-brand-text {
+        font-weight: 600 !important;
+        font-size: 1.125rem;
+      }
+      /* top nav: flat bar on paper */
+      #site-header nav {
+        background: color-mix(in srgb, var(--paper) 88%, transparent) !important;
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
+        border-color: var(--rule) !important;
+        border-radius: 12px !important;
+      }
+      #site-header.is-scrolled nav {
+        transform: none !important;
+        box-shadow: 0 1px 0 var(--rule), 0 10px 30px -24px rgba(13, 19, 20, 0.35) !important;
+      }
+      #scroll-progress {
+        background: var(--accent) !important;
+        height: 2px;
+      }
+      /* surfaces: cards sit flat on paper, no glow or lift */
+      .card-lift,
+      .showcase-card,
+      .exp-group,
+      .qr-card,
+      .stat {
+        background: var(--surface) !important;
+        border-color: var(--rule) !important;
+        box-shadow: none !important;
+      }
+      .card-lift::before {
+        display: none !important;
+      }
+      .card-lift:hover,
+      .showcase-card:hover,
+      .exp-group:hover {
+        transform: none !important;
+        box-shadow: none !important;
+        border-color: var(--rule-strong) !important;
+      }
+      .card-lift:hover .icon-box,
+      .showcase-card:hover .icon-box {
+        transform: none !important;
+      }
+      /* icon chips: quiet ink instead of tinted glow */
+      .icon-box {
+        background: transparent !important;
+        color: var(--muted) !important;
+        box-shadow: inset 0 0 0 1px var(--rule) !important;
+      }
+      /* skill and card tags: plain outlined labels */
+      .skill-tag,
+      .card-tag {
+        background: transparent !important;
+        border-color: var(--rule) !important;
+        color: var(--ink-2) !important;
+        box-shadow: none !important;
+      }
+      .skill-tag:hover {
+        transform: none !important;
+        border-color: var(--rule-strong) !important;
+      }
+      /* badges and pills: one muted style, accent only for live */
+      .count-pill,
+      .showcase-badge--internal,
+      .showcase-badge--soon,
+      .award-badge,
+      .award-badge--silver,
+      .award-badge--bronze {
+        background: transparent !important;
+        color: var(--muted) !important;
+        border-color: var(--rule-strong) !important;
+      }
+      .showcase-badge--live {
+        background: transparent !important;
+        color: var(--accent) !important;
+        border-color: color-mix(in srgb, var(--accent) 40%, transparent) !important;
+      }
+      .showcase-badge .dot,
+      #site-header .open-to-work-badge .pulse-dot {
+        animation: none !important;
+      }
+      .exp-group-title,
+      .job-positioning,
+      .edu-tech-focus-label,
+      .stack-tags-label {
+        color: var(--muted) !important;
+      }
+      .exp-group-title .group-letter {
+        display: none !important;
+      }
+      .timeline-dot {
+        background: var(--surface) !important;
+        box-shadow: none !important;
+      }
+      /* links */
+      main a:not(.card-link):not(.showcase-card):not(.btn-send) {
+        text-decoration-color: var(--rule-strong);
+        text-underline-offset: 3px;
+      }
+      main a:hover {
+        color: var(--accent);
+      }
+      #download-cv-btn,
+      .btn-send,
+      .qr-card .qr-btn {
+        background: var(--ink) !important;
+        color: var(--paper) !important;
+        box-shadow: none !important;
+      }
+      #download-cv-btn:hover,
+      .btn-send:hover,
+      .qr-card .qr-btn:hover {
+        background: var(--accent) !important;
+      }
+      ::selection,
+      html.dark ::selection {
+        background: color-mix(in srgb, var(--accent) 28%, transparent);
+      }
+      /* soon URL pills, nav logo, pill fonts */
+      span.border-amber-200 {
+        background: transparent !important;
+        border-color: var(--rule) !important;
+        color: var(--faint) !important;
+      }
+      .nav-logo {
+        background: transparent !important;
+        box-shadow: none !important;
+      }
+      .nav-logo img {
+        object-fit: contain !important;
+      }
+      h2 .count-pill,
+      h2 span {
+        font-family: 'Inter', ui-sans-serif, system-ui, sans-serif !important;
+        letter-spacing: 0 !important;
+      }
+      @media print {
+        html,
+        body {
+          background: #ffffff !important;
+        }
+      }
     </style>
     <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
   </head>
@@ -1906,7 +2122,7 @@
         id="download-cv-btn"
         type="button"
         aria-label="Download CV as PDF (opens print dialog)"
-        title="Downloads as PDF — choose 'Save as PDF' in the print dialog"
+        title="Downloads as PDF. Choose 'Save as PDF' in the print dialog"
       >
         <svg
           class="size-4"
@@ -1965,7 +2181,7 @@
               aria-label="Ecsa Ahcri Pracasa"
             >
               <img
-                src="/logo.svg"
+                src="/logo.png"
                 alt="Ecsa Logo"
                 class="w-full h-full object-cover"
                 onerror="this.style.display='none'; this.parentElement.classList.add('icon-box', 'icon-box--sm'); this.parentElement.innerHTML='&lt;svg class=\'size-3.5 text-[#007a82] dark:text-[#5eead4]\' xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'2\' stroke-linecap=\'round\' stroke-linejoin=\'round\'&gt;&lt;path d=\'M12 2 2 7l10 5 10-5-10-5z\'/&gt;&lt;path d=\'m2 17 10 5 10-5\'/&gt;&lt;path d=\'m2 12 10 5 10-5\'/&gt;&lt;/svg&gt;';"
@@ -2107,7 +2323,7 @@
                 prcuisa.com &nbsp;·&nbsp; github.com/prcuisa
               </p>
               <p class="text-[10px] text-gray-500 mt-1">
-                Curriculum Vitae — updated
+                Curriculum Vitae, updated
                 <span id="pdf-date">November 2026</span>
               </p>
             </div>
@@ -2157,19 +2373,14 @@
         <!-- About -->
         <div class="mt-8 is-visible" data-reveal="">
           <p class="text-sm leading-relaxed text-gray-600 dark:text-neutral-400">
-            Product engineer with an academic foundation in Computer Systems and Electrical
-            Engineering (Information Technology specialization). Builds and maintains web products
-            end to end — combining web engineering, product operations, analytics, connected
-            systems, and AI-assisted development to turn business requirements into functional,
-            user-centered solutions.
+            Product engineer on Bank Mandiri's digital ecosystem team since 2020. I build and
+            maintain web pages for Livin' by Mandiri and the corporate site, set up app attribution
+            and analytics, test releases, and write internal tools that replace manual work.
           </p>
           <p class="mt-3 text-sm leading-relaxed text-gray-600 dark:text-neutral-400">
-            Currently part of the digital banking ecosystem at Bank Mandiri — Livin' web
-            experiences, corporate web platforms, QR/referral utilities, AppsFlyer attribution, and
-            product analytics. Independently builds PRCUISA tools and prototypes spanning business
-            applications, workflow automation, AI agents, and IoT. Career progression: computer
-            networking and hardware engineering → embedded systems → product engineering →
-            AI-powered automation.
+            Outside work I build small products under PRCUISA: QR tools, a cashflow tracker, a PRD
+            workspace, and AI workflow experiments. I started in networking and IT support, and hold
+            a master's in Electrical Engineering with a focus on IoT.
           </p>
 
           <div class="qr-card mt-5 is-visible" data-reveal="">
@@ -2457,7 +2668,7 @@
               <div class="grow pb-8 group-last:pb-0">
                 <h3 class="mb-1 text-xs text-gray-600 dark:text-neutral-400">Nov 2020 – Present</h3>
                 <p class="font-semibold text-sm text-gray-800 dark:text-neutral-200">
-                  Pelaksana — Digital Ecosystem
+                  Pelaksana, Digital Ecosystem
                 </p>
                 <p class="text-sm text-gray-600 dark:text-neutral-400">
                   PT Bank Mandiri (Persero) Tbk · Digital Retail Banking | Jakarta, Indonesia
@@ -2474,10 +2685,8 @@
                 </div>
 
                 <p class="mt-3 text-sm text-gray-600 dark:text-neutral-400 leading-relaxed">
-                  Works across the Livin' by Mandiri digital banking ecosystem, corporate web
-                  platforms, analytics and attribution infrastructure, product QA, and internal
-                  operational tooling — translating business requirements into deployable web
-                  experiences and supporting day-to-day digital product operations.
+                  Web pages, attribution, analytics, QA, and internal tools for Livin' by Mandiri
+                  and the bankmandiri.co.id corporate site.
                 </p>
 
                 <!-- Grouped Responsibilities -->
@@ -2519,7 +2728,7 @@
                           Support digital banking ecosystem initiatives across Livin' by Mandiri.
                         </li>
                         <li>
-                          Work with digital product features and ecosystem services — Livin' Sukha,
+                          Work with digital product features and ecosystem services: Livin' Sukha,
                           KPR, Investments, Merchant, and QRIS.
                         </li>
                         <li>
@@ -3124,9 +3333,8 @@
                 </div>
 
                 <p class="mt-3 text-sm text-gray-600 dark:text-neutral-400 leading-relaxed">
-                  Provided technical support for enterprise users — diagnosing hardware, software,
-                  and user-environment issues, restoring service, and keeping day-to-day operations
-                  running.
+                  Technical support for enterprise users: hardware, software, and user-environment
+                  issues.
                 </p>
 
                 <div class="mt-5">
@@ -3338,7 +3546,7 @@
                 <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path>
               </svg>
             </span>
-            Independent Projects — PRCUISA
+            Independent Projects
             <span class="count-pill">11 builds</span>
           </h2>
           <p class="mb-2 text-sm text-gray-600 dark:text-neutral-400 is-visible" data-reveal="">
@@ -3351,8 +3559,7 @@
             </a>
           </p>
           <p class="mb-5 text-xs text-gray-500 dark:text-neutral-500 is-visible" data-reveal="">
-            Live builds and upcoming concepts — select any live card to open the project in a new
-            tab.
+            Products I build and run on my own. Cards with an arrow open the live site.
           </p>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 stagger-group">
@@ -3695,7 +3902,7 @@
                 <span class="showcase-badge showcase-badge--soon shrink-0">Coming soon</span>
               </div>
               <p class="mt-2 text-sm text-gray-600 dark:text-neutral-400">
-                Telegram → Google Sheets → Looker Studio pipelines for operational transaction entry
+                Telegram to Google Sheets to Looker Studio pipelines for operational transaction entry
                 and reporting, with n8n orchestration, webhook routing, and multi-channel
                 notifications.
               </p>
@@ -3993,8 +4200,8 @@
               </div>
               <p class="mt-2 text-sm text-gray-600 dark:text-neutral-400">
                 Sandbox for interactive browser-based learning games, crypto-analysis dashboards,
-                and Telegram alert workflows — used to test interaction patterns and quick product
-                ideas before they graduate into their own builds.
+                and Telegram alert workflows, used to try product ideas before they get their own
+                build.
               </p>
               <div class="mt-3 flex flex-wrap items-center gap-1.5">
                 <span class="card-tag">Learning games</span>
@@ -4039,9 +4246,8 @@
             Education
           </h2>
           <p class="edu-journey-note mb-5 is-visible" data-reveal="">
-            Academic progression from Computer &amp; Network Engineering (Vocational) → Computer
-            Systems (Undergraduate) → Electrical Engineering / IT (Graduate), with embedded systems,
-            IoT, Linux systems, and distributed systems research.
+            Vocational school in computer networking, a bachelor's in computer systems, and a
+            master's in electrical engineering with research on IoT and blockchain.
           </p>
 
           <div>
@@ -4071,7 +4277,7 @@
                   2019 – 2023 · Master of Engineering
                 </h3>
                 <p class="font-semibold text-sm text-gray-800 dark:text-neutral-200">
-                  Electrical Engineering — Information Technology Specialization
+                  Electrical Engineering, Information Technology
                 </p>
                 <p class="text-sm text-gray-600 dark:text-neutral-400">Gunadarma University</p>
                 <p class="mt-2 text-xs text-gray-500 dark:text-neutral-500">
@@ -4137,7 +4343,7 @@
                   2014 – 2018 · Bachelor of Computer Systems
                 </h3>
                 <p class="font-semibold text-sm text-gray-800 dark:text-neutral-200">
-                  Computer Systems — Embedded Systems &amp; Computer Engineering
+                  Computer Systems, Embedded Systems &amp; Computer Engineering
                 </p>
                 <p class="text-sm text-gray-600 dark:text-neutral-400">Gunadarma University</p>
                 <p class="mt-2 text-xs text-gray-500 dark:text-neutral-500">
@@ -4210,7 +4416,7 @@
                   <span class="skill-tag">Operating System Concepts</span>
                 </div>
                 <p class="mt-2 text-[10px] text-gray-400 dark:text-neutral-500 leading-snug italic">
-                  Academic coursework exposure — not a claim of professional production-server
+                  Academic coursework exposure, not a claim of professional production-server
                   administration.
                 </p>
               </div>
@@ -4246,7 +4452,7 @@
                   2011 – 2014 · Vocational High School
                 </h3>
                 <p class="font-semibold text-sm text-gray-800 dark:text-neutral-200">
-                  Computer &amp; Network Engineering — Teknik Komputer dan Jaringan (TKJ)
+                  Computer &amp; Network Engineering (TKJ)
                 </p>
                 <p class="text-sm text-gray-600 dark:text-neutral-400">SMK Al-Hasra</p>
 
