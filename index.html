@@ -1602,416 +1602,240 @@
         }
       }
 
-      /* PRELOADER */
+      /* PRELOADER — tech splash (prcuisa.com style) */
       #preloader {
+        --pl-bg: #f5f4f0;
+        --pl-fg: #1e2223;
+        --pl-accent: #009aa5;
+        --pl-accent-rgb: 0, 154, 165;
+        --pl-line: rgba(67, 66, 66, 0.1);
         position: fixed;
         inset: 0;
         z-index: 9999;
         display: flex;
         align-items: center;
         justify-content: center;
-        background: #ffffff;
+        background: var(--pl-bg);
+        color: var(--pl-fg);
         overflow: hidden;
         transition:
-          opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
-          visibility 0.7s cubic-bezier(0.16, 1, 0.3, 1),
-          transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+          opacity 0.6s cubic-bezier(0.65, 0, 0.35, 1),
+          visibility 0.6s cubic-bezier(0.65, 0, 0.35, 1),
+          transform 0.6s cubic-bezier(0.65, 0, 0.35, 1);
         will-change: opacity, transform;
       }
       html.dark #preloader {
-        background: #0f0f0f;
+        --pl-bg: #0d1314;
+        --pl-fg: #f5f4f0;
+        --pl-accent: #00c2cc;
+        --pl-accent-rgb: 0, 194, 204;
+        --pl-line: rgba(0, 194, 204, 0.11);
       }
       #preloader.is-done {
         opacity: 0;
         visibility: hidden;
-        transform: scale(1.04);
+        transform: translate3d(0, -3%, 0);
         pointer-events: none;
       }
-      .preloader-glow {
+      .preloader-grid {
         position: absolute;
-        width: 540px;
-        height: 540px;
-        border-radius: 50%;
-        background: radial-gradient(
-          circle,
-          rgba(0, 154, 165, 0.18) 0%,
-          rgba(20, 184, 166, 0.1) 40%,
-          transparent 70%
-        );
-        filter: blur(24px);
-        animation: preloader-glow-pulse 2.4s ease-in-out infinite;
+        inset: -2px;
+        background-image:
+          linear-gradient(var(--pl-line) 1px, transparent 1px),
+          linear-gradient(90deg, var(--pl-line) 1px, transparent 1px);
+        background-size: 48px 48px;
+        background-position: center center;
+        -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 0%, transparent 62%);
+        mask-image: radial-gradient(circle at 50% 50%, #000 0%, transparent 62%);
+        opacity: 0;
+        animation: preloader-fade-in 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
         pointer-events: none;
-        will-change: transform, opacity;
-        transition:
-          opacity 0.45s ease,
-          transform 0.45s ease;
-      }
-      html.dark .preloader-glow {
-        background: radial-gradient(
-          circle,
-          rgba(0, 154, 165, 0.32) 0%,
-          rgba(20, 184, 166, 0.18) 40%,
-          transparent 70%
-        );
       }
       .preloader-inner {
         position: relative;
+        z-index: 1;
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: 1.6rem;
-        z-index: 1;
+        gap: 2.25rem;
       }
       .preloader-logo-wrap {
         position: relative;
-        width: 100px;
-        height: 100px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
+        width: 7.5rem;
+        height: 7.5rem;
       }
-      .preloader-radar {
+      @media (min-width: 640px) {
+        .preloader-logo-wrap {
+          width: 8.5rem;
+          height: 8.5rem;
+        }
+      }
+      .preloader-glow {
         position: absolute;
-        inset: -4px;
+        inset: -2.75rem;
         border-radius: 50%;
-        border: 1px solid rgba(0, 154, 165, 0.35);
-        animation: preloader-radar 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+        background: radial-gradient(circle, rgba(var(--pl-accent-rgb), 0.3), transparent 65%);
+        opacity: 0;
+        animation: preloader-glow 2.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         pointer-events: none;
-        will-change: transform, opacity;
       }
-      html.dark .preloader-radar {
-        border-color: rgba(94, 234, 212, 0.4);
-      }
-      .preloader-ring {
+      .preloader-orbit {
         position: absolute;
-        inset: 0;
+        inset: -0.9rem;
         border-radius: 50%;
-        border: 2px solid transparent;
-        border-top-color: #009aa5;
-        border-right-color: #14b8a6;
-        animation: preloader-spin 1.05s linear infinite;
-        will-change: transform;
+        border: 1px dashed rgba(var(--pl-accent-rgb), 0.35);
+        animation: preloader-spin 14s linear infinite;
+        pointer-events: none;
       }
-      .preloader-ring-2 {
-        inset: 10px;
-        border-top-color: #22d3ee;
-        border-right-color: transparent;
-        border-bottom-color: #009aa5;
-        border-left-color: transparent;
-        animation: preloader-spin 1.7s linear infinite reverse;
-        opacity: 0.78;
+      .preloader-orbit::before {
+        content: '';
+        position: absolute;
+        top: -3px;
+        left: 50%;
+        width: 6px;
+        height: 6px;
+        margin-left: -3px;
+        border-radius: 50%;
+        background: var(--pl-accent);
+        box-shadow: 0 0 10px var(--pl-accent);
       }
-      .preloader-logo-box {
-        position: relative;
-        width: 56px;
-        height: 56px;
-        border-radius: 14px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        background: #ffffff;
-        box-shadow:
-          0 8px 24px -8px rgba(0, 154, 165, 0.45),
-          0 0 0 1px rgba(0, 154, 165, 0.15);
-        overflow: hidden;
-        animation: preloader-logo-enter 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) both;
-        will-change: transform;
+      .preloader-arc {
+        position: absolute;
+        inset: -0.9rem;
+        border-radius: 50%;
+        border: 1.5px solid transparent;
+        border-top-color: var(--pl-accent);
+        border-right-color: rgba(var(--pl-accent-rgb), 0.25);
+        animation: preloader-spin 1.6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+        pointer-events: none;
       }
-      html.dark .preloader-logo-box {
-        background: #1a1a1a;
-        box-shadow:
-          0 8px 24px -8px rgba(0, 154, 165, 0.55),
-          0 0 0 1px rgba(20, 184, 166, 0.25);
+      .preloader-corner {
+        position: absolute;
+        width: 14px;
+        height: 14px;
+        border: 0 solid var(--pl-accent);
+        opacity: 0;
+        animation: preloader-fade-in 0.6s ease 0.25s forwards;
       }
-      .preloader-logo-inner {
-        width: 100%;
-        height: 100%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        animation: preloader-logo-breath 1.6s ease-in-out infinite;
-        will-change: transform;
-      }
+      .preloader-corner.tl { top: -1.9rem; left: -1.9rem; border-top-width: 1.5px; border-left-width: 1.5px; }
+      .preloader-corner.tr { top: -1.9rem; right: -1.9rem; border-top-width: 1.5px; border-right-width: 1.5px; }
+      .preloader-corner.bl { bottom: -1.9rem; left: -1.9rem; border-bottom-width: 1.5px; border-left-width: 1.5px; }
+      .preloader-corner.br { bottom: -1.9rem; right: -1.9rem; border-bottom-width: 1.5px; border-right-width: 1.5px; }
       .preloader-logo {
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-        padding: 8px;
-        display: block;
-      }
-      .preloader-shimmer {
         position: absolute;
-        inset: 0;
-        background: linear-gradient(
-          115deg,
-          transparent 30%,
-          rgba(255, 255, 255, 0.55) 45%,
-          rgba(255, 255, 255, 0.85) 50%,
-          rgba(255, 255, 255, 0.55) 55%,
-          transparent 70%
-        );
-        transform: translateX(-160%);
-        animation: preloader-shimmer-sweep 2.6s cubic-bezier(0.65, 0, 0.35, 1) 1.2s infinite;
-        pointer-events: none;
-        will-change: transform;
-        transition: opacity 0.3s ease;
+        inset: -14%;
+        display: block;
+        width: 128%;
+        height: 128%;
+        max-width: none;
+        object-fit: contain;
+        background: transparent;
+        filter: drop-shadow(0 0 18px rgba(var(--pl-accent-rgb), 0.35));
+        clip-path: inset(100% 0 0 0);
+        animation: preloader-reveal 1.4s cubic-bezier(0.65, 0, 0.35, 1) 0.15s forwards;
+        user-select: none;
+        -webkit-user-drag: none;
       }
-      html.dark .preloader-shimmer {
-        background: linear-gradient(
-          115deg,
-          transparent 30%,
-          rgba(94, 234, 212, 0.35) 45%,
-          rgba(94, 234, 212, 0.6) 50%,
-          rgba(94, 234, 212, 0.35) 55%,
-          transparent 70%
-        );
+      .preloader-scan {
+        position: absolute;
+        left: -12%;
+        right: -12%;
+        height: 2px;
+        top: 92%;
+        background: linear-gradient(90deg, transparent, var(--pl-accent), transparent);
+        box-shadow: 0 0 12px var(--pl-accent);
+        opacity: 0;
+        animation: preloader-scan 1.4s cubic-bezier(0.65, 0, 0.35, 1) 0.15s forwards;
+        pointer-events: none;
+      }
+      .preloader-meta {
+        display: flex;
+        width: 11rem;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.75rem;
+        font-family: ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace;
+      }
+      .preloader-row {
+        display: flex;
+        width: 100%;
+        align-items: baseline;
+        justify-content: space-between;
+        font-size: 0.6875rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+      .preloader-label {
+        opacity: 0.55;
+      }
+      .preloader-label::after {
+        content: '_';
+        margin-left: 1px;
+        animation: preloader-blink 1s steps(1) infinite;
+      }
+      .preloader-pct {
+        font-size: 0.875rem;
+        font-variant-numeric: tabular-nums;
+        letter-spacing: 0.08em;
+        opacity: 0.8;
       }
       .preloader-bar {
         position: relative;
-        width: 152px;
-        height: 3px;
-        border-radius: 3px;
-        background: rgba(0, 154, 165, 0.15);
+        display: block;
+        width: 100%;
+        height: 1px;
         overflow: hidden;
-        transition:
-          opacity 0.35s ease,
-          transform 0.35s ease;
-      }
-      html.dark .preloader-bar {
-        background: rgba(20, 184, 166, 0.18);
+        background: rgba(128, 128, 128, 0.25);
       }
       .preloader-bar-fill {
-        width: 40%;
-        height: 100%;
-        border-radius: inherit;
-        background: linear-gradient(90deg, #009aa5, #22d3ee, #14b8a6);
-        animation: preloader-bar-shimmer 1.15s cubic-bezier(0.65, 0, 0.35, 1) infinite;
-        will-change: transform;
-        box-shadow: 0 0 10px rgba(20, 184, 166, 0.5);
+        position: absolute;
+        inset: 0;
+        background: var(--pl-accent);
+        box-shadow: 0 0 8px var(--pl-accent);
+        transform-origin: left center;
+        transform: scaleX(0);
+        transition: transform 0.18s linear;
       }
-      .preloader-text {
-        display: inline-flex;
-        align-items: baseline;
-        gap: 2px;
-        margin: 0;
-        font-family:
-          'Inter',
-          system-ui,
-          -apple-system,
-          sans-serif;
-        font-size: 10px;
-        font-weight: 600;
-        letter-spacing: 0.18em;
-        text-transform: uppercase;
-        color: #6b7280;
-        transition:
-          opacity 0.35s ease,
-          transform 0.35s ease;
+      @keyframes preloader-fade-in {
+        to { opacity: 1; }
       }
-      html.dark .preloader-text {
-        color: #a3a3a3;
-      }
-      .preloader-word {
-        display: inline-flex;
-      }
-      .preloader-word > span {
-        display: inline-block;
-        animation: preloader-wave 1.8s ease-in-out infinite;
-      }
-      .preloader-word > span:nth-child(1) {
-        animation-delay: 0s;
-      }
-      .preloader-word > span:nth-child(2) {
-        animation-delay: 0.07s;
-      }
-      .preloader-word > span:nth-child(3) {
-        animation-delay: 0.14s;
-      }
-      .preloader-word > span:nth-child(4) {
-        animation-delay: 0.21s;
-      }
-      .preloader-word > span:nth-child(5) {
-        animation-delay: 0.28s;
-      }
-      .preloader-word > span:nth-child(6) {
-        animation-delay: 0.35s;
-      }
-      .preloader-word > span:nth-child(7) {
-        animation-delay: 0.42s;
-      }
-      .preloader-dots {
-        display: inline-flex;
-      }
-      .preloader-dots > span {
-        display: inline-block;
-        animation: preloader-dot 1.2s ease-in-out infinite;
-      }
-      .preloader-dots > span:nth-child(1) {
-        animation-delay: 0s;
-      }
-      .preloader-dots > span:nth-child(2) {
-        animation-delay: 0.18s;
-      }
-      .preloader-dots > span:nth-child(3) {
-        animation-delay: 0.36s;
-      }
-      #preloader.is-done .preloader-logo-box {
-        animation: preloader-logo-exit 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-      }
-      #preloader.is-done .preloader-logo-inner {
-        animation: none;
-      }
-      #preloader.is-done .preloader-ring {
-        animation: preloader-ring-collapse 0.4s ease forwards;
-      }
-      #preloader.is-done .preloader-radar {
-        animation: preloader-ring-collapse 0.35s ease forwards;
-      }
-      #preloader.is-done .preloader-bar,
-      #preloader.is-done .preloader-text {
-        opacity: 0;
-        transform: translateY(8px);
-      }
-      #preloader.is-done .preloader-glow {
-        opacity: 0;
-        transform: scale(1.3);
-      }
-      #preloader.is-done .preloader-shimmer {
-        animation: none;
-        opacity: 0;
+      @keyframes preloader-glow {
+        0% { opacity: 0; transform: scale(0.6); }
+        70% { opacity: 0.9; }
+        100% { opacity: 0.5; transform: scale(1); }
       }
       @keyframes preloader-spin {
-        to {
-          transform: rotate(360deg);
-        }
+        to { transform: rotate(360deg); }
       }
-      @keyframes preloader-logo-enter {
-        0% {
-          transform: scale(0) rotate(-180deg);
-          opacity: 0;
-        }
-        60% {
-          transform: scale(1.15) rotate(15deg);
-          opacity: 1;
-        }
-        100% {
-          transform: scale(1) rotate(0deg);
-          opacity: 1;
-        }
+      @keyframes preloader-reveal {
+        to { clip-path: inset(0 0 0 0); }
       }
-      @keyframes preloader-logo-breath {
-        0%,
-        100% {
-          transform: scale(1);
-        }
-        50% {
-          transform: scale(1.08);
-        }
+      @keyframes preloader-scan {
+        0% { top: 92%; opacity: 0; }
+        10% { opacity: 1; }
+        85% { opacity: 1; }
+        100% { top: 4%; opacity: 0; }
       }
-      @keyframes preloader-logo-exit {
-        0% {
-          transform: scale(1) rotate(0deg);
-          opacity: 1;
-        }
-        45% {
-          transform: scale(1.35) rotate(-20deg);
-          opacity: 1;
-        }
-        100% {
-          transform: scale(0) rotate(180deg);
-          opacity: 0;
-        }
-      }
-      @keyframes preloader-shimmer-sweep {
-        0%,
-        70% {
-          transform: translateX(-160%);
-        }
-        100% {
-          transform: translateX(160%);
-        }
-      }
-      @keyframes preloader-radar {
-        0% {
-          transform: scale(0.6);
-          opacity: 0;
-        }
-        30% {
-          opacity: 0.8;
-        }
-        100% {
-          transform: scale(1.5);
-          opacity: 0;
-        }
-      }
-      @keyframes preloader-bar-shimmer {
-        0% {
-          transform: translateX(-100%);
-        }
-        100% {
-          transform: translateX(400%);
-        }
-      }
-      @keyframes preloader-wave {
-        0%,
-        65%,
-        100% {
-          transform: translateY(0);
-        }
-        35% {
-          transform: translateY(-2.5px);
-        }
-      }
-      @keyframes preloader-dot {
-        0%,
-        60%,
-        100% {
-          opacity: 0.25;
-        }
-        30% {
-          opacity: 1;
-        }
-      }
-      @keyframes preloader-glow-pulse {
-        0%,
-        100% {
-          opacity: 0.7;
-          transform: scale(1);
-        }
-        50% {
-          opacity: 1;
-          transform: scale(1.1);
-        }
-      }
-      @keyframes preloader-ring-collapse {
-        0% {
-          transform: scale(1);
-          opacity: 1;
-        }
-        100% {
-          transform: scale(0);
-          opacity: 0;
-        }
+      @keyframes preloader-blink {
+        50% { opacity: 0; }
       }
       @media (prefers-reduced-motion: reduce) {
-        .preloader-ring,
-        .preloader-ring-2,
-        .preloader-radar,
-        .preloader-logo-box,
-        .preloader-logo-inner,
-        .preloader-shimmer,
-        .preloader-bar-fill,
+        .preloader-grid,
         .preloader-glow,
-        .preloader-word > span,
-        .preloader-dots > span {
+        .preloader-orbit,
+        .preloader-arc,
+        .preloader-corner,
+        .preloader-logo,
+        .preloader-scan,
+        .preloader-label::after {
           animation: none !important;
         }
-        .preloader-bar-fill {
-          width: 100%;
-        }
-        #preloader {
-          transition-duration: 0.001ms;
-        }
+        .preloader-grid,
+        .preloader-corner { opacity: 1; }
+        .preloader-glow { opacity: 0.5; }
+        .preloader-scan { display: none; }
+        .preloader-logo { clip-path: none; }
+        #preloader { transition-duration: 0.001ms; }
       }
     </style>
     <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
@@ -2020,43 +1844,35 @@
   <body class="dark:bg-neutral-900">
     <!-- PRELOADER -->
     <div id="preloader" role="status" aria-label="Loading page">
-      <div class="preloader-glow" aria-hidden="true"></div>
+      <div class="preloader-grid" aria-hidden="true"></div>
       <div class="preloader-inner">
-        <div class="preloader-logo-wrap">
-          <span class="preloader-radar" aria-hidden="true"></span>
-          <span class="preloader-ring" aria-hidden="true"></span>
-          <span class="preloader-ring preloader-ring-2" aria-hidden="true"></span>
-          <div class="preloader-logo-box">
-            <div class="preloader-logo-inner">
-              <img
-                src="/logo.svg"
-                alt=""
-                class="preloader-logo"
-                width="56"
-                height="56"
-                onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/prcuisa/cv/refs/heads/main/logo.png';"
-              />
-            </div>
-            <span class="preloader-shimmer" aria-hidden="true"></span>
-          </div>
+        <div class="preloader-logo-wrap" aria-hidden="true">
+          <span class="preloader-glow"></span>
+          <span class="preloader-orbit"></span>
+          <span class="preloader-arc"></span>
+          <span class="preloader-corner tl"></span>
+          <span class="preloader-corner tr"></span>
+          <span class="preloader-corner bl"></span>
+          <span class="preloader-corner br"></span>
+          <img
+            src="/logo.png"
+            alt=""
+            class="preloader-logo"
+            width="136"
+            height="136"
+            decoding="async"
+            fetchpriority="high"
+            onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/prcuisa/cv/refs/heads/main/logo.png';"
+          />
+          <span class="preloader-scan"></span>
         </div>
-        <div class="preloader-bar" aria-hidden="true"><div class="preloader-bar-fill"></div></div>
-        <p class="preloader-text" aria-hidden="true">
-          <span class="preloader-word">
-            <span>L</span>
-            <span>o</span>
-            <span>a</span>
-            <span>d</span>
-            <span>i</span>
-            <span>n</span>
-            <span>g</span>
-          </span>
-          <span class="preloader-dots">
-            <span>.</span>
-            <span>.</span>
-            <span>.</span>
-          </span>
-        </p>
+        <div class="preloader-meta" aria-hidden="true">
+          <div class="preloader-row">
+            <span class="preloader-label">Loading</span>
+            <span class="preloader-pct" id="preloader-pct">0%</span>
+          </div>
+          <span class="preloader-bar"><span class="preloader-bar-fill" id="preloader-bar-fill"></span></span>
+        </div>
       </div>
     </div>
     <noscript>
@@ -5353,26 +5169,50 @@
         (function initPreloader() {
           var preloader = document.getElementById('preloader');
           if (!preloader) return;
+          var pctEl = document.getElementById('preloader-pct');
+          var barEl = document.getElementById('preloader-bar-fill');
           var prevOverflow = document.documentElement.style.overflow;
           document.documentElement.style.overflow = 'hidden';
-          var MIN_SHOW_MS = 1000;
-          var start = Date.now();
+          var MIN_SHOW_MS = 1600;
+          var start = performance.now();
+          var loaded = false;
           var finished = false;
+          var shown = 0;
+          function render(v) {
+            var p = Math.round(v * 100);
+            if (pctEl) pctEl.textContent = p + '%';
+            if (barEl) barEl.style.transform = 'scaleX(' + v + ')';
+          }
+          function tick(now) {
+            if (finished) return;
+            var t = Math.min(1, (now - start) / MIN_SHOW_MS);
+            var eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+            // hold at 90% until the page has actually loaded
+            var target = loaded ? eased : Math.min(eased, 0.9);
+            shown += (target - shown) * 0.25;
+            if (target - shown < 0.004) shown = target;
+            render(shown);
+            if (loaded && shown >= 1) return hidePreloader();
+            requestAnimationFrame(tick);
+          }
           function hidePreloader() {
             if (finished) return;
             finished = true;
-            var elapsed = Date.now() - start;
-            var delay = Math.max(0, MIN_SHOW_MS - elapsed);
+            render(1);
             setTimeout(function () {
               preloader.classList.add('is-done');
               document.documentElement.style.overflow = prevOverflow || '';
               setTimeout(function () {
                 if (preloader && preloader.parentNode) preloader.parentNode.removeChild(preloader);
-              }, 900);
-            }, delay);
+              }, 700);
+            }, 180);
           }
-          if (document.readyState === 'complete') hidePreloader();
-          else window.addEventListener('load', hidePreloader, { once: true });
+          function onLoad() {
+            loaded = true;
+          }
+          if (document.readyState === 'complete') onLoad();
+          else window.addEventListener('load', onLoad, { once: true });
+          requestAnimationFrame(tick);
           setTimeout(hidePreloader, 8000);
         })();
 
