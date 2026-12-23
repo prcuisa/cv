@@ -482,6 +482,42 @@
         background: var(--accent);
         opacity: 0.7;
       }
+      .exp-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        border-top: 1px solid var(--rule, #e5e7eb);
+      }
+      .exp-row {
+        padding: 0.6rem 0;
+        border-bottom: 1px solid var(--rule, #e5e7eb);
+      }
+      .exp-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 0.25rem 0.75rem;
+      }
+      .exp-link,
+      .exp-name {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--ink, #1f2937);
+      }
+      .exp-link {
+        text-decoration: underline;
+        text-decoration-color: var(--rule-strong, #d1d5db);
+        text-underline-offset: 3px;
+      }
+      .exp-link:hover {
+        color: var(--accent);
+      }
+      .exp-meta {
+        font-size: 11px;
+        color: var(--faint, #6b7280);
+        white-space: nowrap;
+      }
       .edu-journey-note {
         font-size: 11.5px;
         line-height: 1.55;
@@ -3597,7 +3633,7 @@
               </svg>
             </span>
             Independent Projects
-            <span class="count-pill">5 live products</span>
+            <span class="count-pill">9 products</span>
           </h2>
           <p class="mb-2 text-sm text-gray-600 dark:text-neutral-400 is-visible" data-reveal="">
             Founder / Independent Product Builder ·
@@ -3609,7 +3645,7 @@
             </a>
           </p>
           <p class="mb-5 text-xs text-gray-500 dark:text-neutral-500 is-visible" data-reveal="">
-            Products I design, build and run on my own, as showcased on prcuisa.com. Every card opens the live site.
+            Products I design, build and run on my own under PRCUISA, an independent technology lab. Every card opens the live site.
           </p>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 stagger-group">
@@ -3624,21 +3660,7 @@
               <div class="flex items-start justify-between gap-2 mb-2">
                 <div class="flex items-center gap-2.5 min-w-0">
                   <span class="icon-box">
-                    <svg
-                      class="size-4"
-                      xmlns="http://www.w3.org/2000/svg"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
-                      <path
-                        d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"
-                      ></path>
-                      <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path>
-                    </svg>
+                    <svg class="size-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path></svg>
                   </span>
                   <div class="min-w-0">
                     <p class="font-semibold text-sm text-gray-800 dark:text-neutral-200">Celengan</p>
@@ -3669,8 +3691,7 @@
               <div class="mt-3 flex flex-wrap items-center gap-1.5">
                 <span class="card-tag">Shared cash book</span>
                 <span class="card-tag">Budgets &amp; bills</span>
-                <span class="card-tag">Savings goals</span>
-                <span class="card-tag">Bank statement import</span>
+                <span class="card-tag">PWA</span>
               </div>
               <span
                 class="card-url mt-3 inline-flex items-center gap-1 rounded-md border border-gray-200 px-2 py-1 text-[11px] font-medium text-gray-500 dark:border-neutral-700 dark:text-neutral-400"
@@ -3689,10 +3710,7 @@
               <div class="flex items-start justify-between gap-2 mb-2">
                 <div class="flex items-center gap-2.5 min-w-0">
                   <span class="icon-box">
-                    <svg class="size-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="m16 18 6-6-6-6"></path>
-                      <path d="m8 6-6 6 6 6"></path>
-                    </svg>
+                    <svg class="size-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6"></path><path d="m8 6-6 6 6 6"></path></svg>
                   </span>
                   <div class="min-w-0">
                     <p class="font-semibold text-sm text-gray-800 dark:text-neutral-200">Code</p>
@@ -3718,14 +3736,12 @@
                 </div>
               </div>
               <p class="mt-2 text-sm text-gray-600 dark:text-neutral-400">
-                A VS Code–style editor that runs entirely in the browser, built for the iPad and comfortable on phones and desktop. Write, run and publish with live preview, a terminal, an AI coding agent and GitHub integration. Installable, works offline, and projects stay on your device.
+                A VS Code-style editor that runs entirely in the browser, built for the iPad and comfortable on phones and desktop. Live preview, a terminal, an AI coding agent and GitHub integration. Installable, works offline, and projects stay on the device.
               </p>
               <div class="mt-3 flex flex-wrap items-center gap-1.5">
-                <span class="card-tag">Live preview</span>
-                <span class="card-tag">Terminal</span>
+                <span class="card-tag">Browser IDE</span>
                 <span class="card-tag">AI coding agent</span>
-                <span class="card-tag">GitHub</span>
-                <span class="card-tag">Offline PWA</span>
+                <span class="card-tag">Offline</span>
               </div>
               <span
                 class="card-url mt-3 inline-flex items-center gap-1 rounded-md border border-gray-200 px-2 py-1 text-[11px] font-medium text-gray-500 dark:border-neutral-700 dark:text-neutral-400"
@@ -3737,30 +3753,18 @@
               href="https://markets.prcuisa.com"
               target="_blank"
               rel="noopener noreferrer"
-              class="card-lift card-link p-4 border border-gray-200 rounded-xl dark:border-neutral-700 sm:col-span-2 is-visible"
+              class="card-lift card-link p-4 border border-gray-200 rounded-xl dark:border-neutral-700 is-visible"
               data-reveal=""
               aria-label="Open Markets (opens in a new tab)"
             >
               <div class="flex items-start justify-between gap-2 mb-2">
                 <div class="flex items-center gap-2.5 min-w-0">
                   <span class="icon-box">
-                    <svg
-                      class="size-4"
-                      xmlns="http://www.w3.org/2000/svg"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
-                      <path d="M3 3v18h18"></path>
-                      <path d="m19 9-5 5-4-4-3 3"></path>
-                    </svg>
+                    <svg class="size-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"></path><path d="m19 9-5 5-4-4-3 3"></path></svg>
                   </span>
                   <div class="min-w-0">
                     <p class="font-semibold text-sm text-gray-800 dark:text-neutral-200">Markets</p>
-                    <p class="text-[11px] text-gray-500 dark:text-neutral-500">03 · Market intelligence</p>
+                    <p class="text-[11px] text-gray-500 dark:text-neutral-500">03 · Market intelligence &amp; learning</p>
                   </div>
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
@@ -3782,14 +3786,12 @@
                 </div>
               </div>
               <p class="mt-2 text-sm text-gray-600 dark:text-neutral-400">
-                Cryptocurrency market breadth, charts, indicators and rule-based signals from public exchange data. Analysis only; live trading is disabled.
+                Crypto and tokenized US stock markets in one terminal: market breadth, a pair scanner, about 470 Ondo tokenized stocks and ETFs, charts with 32 indicators and rule-based signals, plus a free Academy for chart reading. Paper mode only.
               </p>
               <div class="mt-3 flex flex-wrap items-center gap-1.5">
-                <span class="card-tag">Binance spot data</span>
-                <span class="card-tag">Market scanner</span>
-                <span class="card-tag">1m–1w charts</span>
-                <span class="card-tag">Rule-based signals</span>
-                <span class="card-tag">Paper mode</span>
+                <span class="card-tag">Pair scanner</span>
+                <span class="card-tag">32 indicators</span>
+                <span class="card-tag">Academy</span>
               </div>
               <span
                 class="card-url mt-3 inline-flex items-center gap-1 rounded-md border border-gray-200 px-2 py-1 text-[11px] font-medium text-gray-500 dark:border-neutral-700 dark:text-neutral-400"
@@ -3808,29 +3810,7 @@
               <div class="flex items-start justify-between gap-2 mb-2">
                 <div class="flex items-center gap-2.5 min-w-0">
                   <span class="icon-box">
-                    <svg
-                      class="size-4"
-                      xmlns="http://www.w3.org/2000/svg"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
-                      <rect width="5" height="5" x="3" y="3" rx="1"></rect>
-                      <rect width="5" height="5" x="16" y="3" rx="1"></rect>
-                      <rect width="5" height="5" x="3" y="16" rx="1"></rect>
-                      <path d="M21 16h-3a2 2 0 0 0-2 2v3"></path>
-                      <path d="M21 21v.01"></path>
-                      <path d="M12 7v3a2 2 0 0 1-2 2H7"></path>
-                      <path d="M3 12h.01"></path>
-                      <path d="M12 3h.01"></path>
-                      <path d="M12 16v.01"></path>
-                      <path d="M16 12h1"></path>
-                      <path d="M21 12v.01"></path>
-                      <path d="M12 21v-1"></path>
-                    </svg>
+                    <svg class="size-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="5" height="5" x="3" y="3" rx="1"></rect><rect width="5" height="5" x="16" y="3" rx="1"></rect><rect width="5" height="5" x="3" y="16" rx="1"></rect><path d="M21 16h-3a2 2 0 0 0-2 2v3"></path><path d="M21 21v.01"></path><path d="M12 7v3a2 2 0 0 1-2 2H7"></path><path d="M3 12h.01"></path><path d="M12 3h.01"></path><path d="M12 16v.01"></path><path d="M16 12h1"></path><path d="M21 12v.01"></path><path d="M12 21v-1"></path></svg>
                   </span>
                   <div class="min-w-0">
                     <p class="font-semibold text-sm text-gray-800 dark:text-neutral-200">QRcraft</p>
@@ -3856,13 +3836,12 @@
                 </div>
               </div>
               <p class="mt-2 text-sm text-gray-600 dark:text-neutral-400">
-                Design QR codes in the browser for links, text, WhatsApp, Wi-Fi, vCards, locations and events, with custom shapes, colours and a live preview.
+                Design QR codes in the browser for links, WhatsApp, Wi-Fi, vCards, locations and events, with gradients, your own logo, light and dark themes and a live preview.
               </p>
               <div class="mt-3 flex flex-wrap items-center gap-1.5">
-                <span class="card-tag">10 content types</span>
-                <span class="card-tag">Style presets</span>
-                <span class="card-tag">PNG · SVG · JPEG · WebP</span>
-                <span class="card-tag">Client-side</span>
+                <span class="card-tag">QR design</span>
+                <span class="card-tag">Custom logo</span>
+                <span class="card-tag">Live preview</span>
               </div>
               <span
                 class="card-url mt-3 inline-flex items-center gap-1 rounded-md border border-gray-200 px-2 py-1 text-[11px] font-medium text-gray-500 dark:border-neutral-700 dark:text-neutral-400"
@@ -3881,23 +3860,7 @@
               <div class="flex items-start justify-between gap-2 mb-2">
                 <div class="flex items-center gap-2.5 min-w-0">
                   <span class="icon-box">
-                    <svg
-                      class="size-4"
-                      xmlns="http://www.w3.org/2000/svg"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
-                      <line x1="3" x2="21" y1="22" y2="22"></line>
-                      <line x1="6" x2="6" y1="18" y2="11"></line>
-                      <line x1="10" x2="10" y1="18" y2="11"></line>
-                      <line x1="14" x2="14" y1="18" y2="11"></line>
-                      <line x1="18" x2="18" y1="18" y2="11"></line>
-                      <polygon points="12 2 20 7 4 7"></polygon>
-                    </svg>
+                    <svg class="size-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 22h18"></path><path d="M6 18v-7"></path><path d="M10 18v-7"></path><path d="M14 18v-7"></path><path d="M18 18v-7"></path><path d="m12 2 8 5H4z"></path></svg>
                   </span>
                   <div class="min-w-0">
                     <p class="font-semibold text-sm text-gray-800 dark:text-neutral-200">QR Mandiri</p>
@@ -3926,9 +3889,9 @@
                 Create Livin' by Mandiri referral and campaign QR codes in three steps: pick a generator, enter your code, share. One at a time or in bulk from a CSV.
               </p>
               <div class="mt-3 flex flex-wrap items-center gap-1.5">
-                <span class="card-tag">Livin' referrals</span>
-                <span class="card-tag">bmri.id shortlinks</span>
-                <span class="card-tag">Bulk CSV → ZIP</span>
+                <span class="card-tag">Referral QR</span>
+                <span class="card-tag">Bulk CSV</span>
+                <span class="card-tag">Campaigns</span>
               </div>
               <span
                 class="card-url mt-3 inline-flex items-center gap-1 rounded-md border border-gray-200 px-2 py-1 text-[11px] font-medium text-gray-500 dark:border-neutral-700 dark:text-neutral-400"
@@ -3936,413 +3899,367 @@
                 qrmandiri.prcuisa.com
               </span>
             </a>
+            <a
+              href="https://calc.prcuisa.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="card-lift card-link p-4 border border-gray-200 rounded-xl dark:border-neutral-700 is-visible"
+              data-reveal=""
+              aria-label="Open Business Calculator (opens in a new tab)"
+            >
+              <div class="flex items-start justify-between gap-2 mb-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="icon-box">
+                    <svg class="size-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"></rect><path d="M8 6h8"></path><path d="M16 14v4"></path><path d="M16 10h.01"></path><path d="M12 10h.01"></path><path d="M8 10h.01"></path><path d="M12 14h.01"></path><path d="M8 14h.01"></path><path d="M12 18h.01"></path><path d="M8 18h.01"></path></svg>
+                  </span>
+                  <div class="min-w-0">
+                    <p class="font-semibold text-sm text-gray-800 dark:text-neutral-200">Business Calculator</p>
+                    <p class="text-[11px] text-gray-500 dark:text-neutral-500">06 · Small business tools</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="showcase-badge showcase-badge--live"><span class="dot"></span>Live</span>
+                  <svg
+                  class="card-arrow shrink-0 size-4 text-gray-500 dark:text-neutral-400"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M7 17 17 7"></path>
+                  <path d="M7 7h10v10"></path>
+                </svg>
+                </div>
+              </div>
+              <p class="mt-2 text-sm text-gray-600 dark:text-neutral-400">
+                Eight free calculators for small businesses: cost per product (HPP), selling price, margin, break-even, discounts, instalments, cash flow projection and profit targets. Runs on the device, no account needed.
+              </p>
+              <div class="mt-3 flex flex-wrap items-center gap-1.5">
+                <span class="card-tag">HPP &amp; margin</span>
+                <span class="card-tag">Break-even</span>
+                <span class="card-tag">No account</span>
+              </div>
+              <span
+                class="card-url mt-3 inline-flex items-center gap-1 rounded-md border border-gray-200 px-2 py-1 text-[11px] font-medium text-gray-500 dark:border-neutral-700 dark:text-neutral-400"
+              >
+                calc.prcuisa.com
+              </span>
+            </a>
+            <a
+              href="https://auditor.prcuisa.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="card-lift card-link p-4 border border-gray-200 rounded-xl dark:border-neutral-700 is-visible"
+              data-reveal=""
+              aria-label="Open Web Auditor (opens in a new tab)"
+            >
+              <div class="flex items-start justify-between gap-2 mb-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="icon-box">
+                    <svg class="size-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4"></path><path d="M3.34 19a10 10 0 1 1 17.32 0"></path></svg>
+                  </span>
+                  <div class="min-w-0">
+                    <p class="font-semibold text-sm text-gray-800 dark:text-neutral-200">Web Auditor</p>
+                    <p class="text-[11px] text-gray-500 dark:text-neutral-500">07 · Developer tools</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="showcase-badge showcase-badge--live"><span class="dot"></span>Live</span>
+                  <svg
+                  class="card-arrow shrink-0 size-4 text-gray-500 dark:text-neutral-400"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M7 17 17 7"></path>
+                  <path d="M7 7h10v10"></path>
+                </svg>
+                </div>
+              </div>
+              <p class="mt-2 text-sm text-gray-600 dark:text-neutral-400">
+                Enter one URL and the page is loaded in a real Chromium browser, then checked for performance, Core Web Vitals, technical SEO, WCAG accessibility, security headers and broken links. The result is a prioritised report you can export.
+              </p>
+              <div class="mt-3 flex flex-wrap items-center gap-1.5">
+                <span class="card-tag">Core Web Vitals</span>
+                <span class="card-tag">SEO</span>
+                <span class="card-tag">Accessibility</span>
+              </div>
+              <span
+                class="card-url mt-3 inline-flex items-center gap-1 rounded-md border border-gray-200 px-2 py-1 text-[11px] font-medium text-gray-500 dark:border-neutral-700 dark:text-neutral-400"
+              >
+                auditor.prcuisa.com
+              </span>
+            </a>
+            <a
+              href="https://community.prcuisa.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="card-lift card-link p-4 border border-gray-200 rounded-xl dark:border-neutral-700 is-visible"
+              data-reveal=""
+              aria-label="Open PRCUISA Community (opens in a new tab)"
+            >
+              <div class="flex items-start justify-between gap-2 mb-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="icon-box">
+                    <svg class="size-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+                  </span>
+                  <div class="min-w-0">
+                    <p class="font-semibold text-sm text-gray-800 dark:text-neutral-200">PRCUISA Community</p>
+                    <p class="text-[11px] text-gray-500 dark:text-neutral-500">08 · Housing community</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="showcase-badge showcase-badge--live"><span class="dot"></span>Live</span>
+                  <svg
+                  class="card-arrow shrink-0 size-4 text-gray-500 dark:text-neutral-400"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M7 17 17 7"></path>
+                  <path d="M7 7h10v10"></path>
+                </svg>
+                </div>
+              </div>
+              <p class="mt-2 text-sm text-gray-600 dark:text-neutral-400">
+                An app for residential communities: IPL bills, payments, the community cash book, house rules and an interactive plot map. Each role sees its own menu, and the data stays in the community's own Google Sheets.
+              </p>
+              <div class="mt-3 flex flex-wrap items-center gap-1.5">
+                <span class="card-tag">IPL billing</span>
+                <span class="card-tag">Plot map</span>
+                <span class="card-tag">Google Sheets</span>
+              </div>
+              <span
+                class="card-url mt-3 inline-flex items-center gap-1 rounded-md border border-gray-200 px-2 py-1 text-[11px] font-medium text-gray-500 dark:border-neutral-700 dark:text-neutral-400"
+              >
+                community.prcuisa.com
+              </span>
+            </a>
+            <a
+              href="https://absensi.prcuisa.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="card-lift card-link p-4 border border-gray-200 rounded-xl dark:border-neutral-700 is-visible"
+              data-reveal=""
+              aria-label="Open Absensi (opens in a new tab)"
+            >
+              <div class="flex items-start justify-between gap-2 mb-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="icon-box">
+                    <svg class="size-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+                  </span>
+                  <div class="min-w-0">
+                    <p class="font-semibold text-sm text-gray-800 dark:text-neutral-200">Absensi</p>
+                    <p class="text-[11px] text-gray-500 dark:text-neutral-500">09 · Workforce attendance</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="showcase-badge showcase-badge--internal">Prototype</span>
+                  <svg
+                  class="card-arrow shrink-0 size-4 text-gray-500 dark:text-neutral-400"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M7 17 17 7"></path>
+                  <path d="M7 7h10v10"></path>
+                </svg>
+                </div>
+              </div>
+              <p class="mt-2 text-sm text-gray-600 dark:text-neutral-400">
+                Attendance for small businesses up to multi-branch companies: clock in within seconds, with distance and time checked on the server, a fake-GPS risk score and an audit log that cannot be changed.
+              </p>
+              <div class="mt-3 flex flex-wrap items-center gap-1.5">
+                <span class="card-tag">Geofenced clock-in</span>
+                <span class="card-tag">Fake-GPS check</span>
+                <span class="card-tag">Audit log</span>
+              </div>
+              <span
+                class="card-url mt-3 inline-flex items-center gap-1 rounded-md border border-gray-200 px-2 py-1 text-[11px] font-medium text-gray-500 dark:border-neutral-700 dark:text-neutral-400"
+              >
+                absensi.prcuisa.com
+              </span>
+            </a>
+            <a
+              href="https://account.prcuisa.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="card-lift card-link p-4 border border-gray-200 rounded-xl dark:border-neutral-700 is-visible"
+              data-reveal=""
+              aria-label="Open PRCUISA Account (opens in a new tab)"
+            >
+              <div class="flex items-start justify-between gap-2 mb-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="icon-box">
+                    <svg class="size-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                  </span>
+                  <div class="min-w-0">
+                    <p class="font-semibold text-sm text-gray-800 dark:text-neutral-200">PRCUISA Account</p>
+                    <p class="text-[11px] text-gray-500 dark:text-neutral-500">10 · Platform</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="showcase-badge showcase-badge--live"><span class="dot"></span>Live</span>
+                  <svg
+                  class="card-arrow shrink-0 size-4 text-gray-500 dark:text-neutral-400"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M7 17 17 7"></path>
+                  <path d="M7 7h10v10"></path>
+                </svg>
+                </div>
+              </div>
+              <p class="mt-2 text-sm text-gray-600 dark:text-neutral-400">
+                One sign-in for every PRCUISA app, with free trials and a one-time Pro upgrade instead of a subscription.
+              </p>
+              <div class="mt-3 flex flex-wrap items-center gap-1.5">
+                <span class="card-tag">Single sign-on</span>
+                <span class="card-tag">Free trials</span>
+                <span class="card-tag">One-time Pro</span>
+              </div>
+              <span
+                class="card-url mt-3 inline-flex items-center gap-1 rounded-md border border-gray-200 px-2 py-1 text-[11px] font-medium text-gray-500 dark:border-neutral-700 dark:text-neutral-400"
+              >
+                account.prcuisa.com
+              </span>
+            </a>
+            <a
+              href="https://donate.prcuisa.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="card-lift card-link p-4 border border-gray-200 rounded-xl dark:border-neutral-700 is-visible"
+              data-reveal=""
+              aria-label="Open Support the lab (opens in a new tab)"
+            >
+              <div class="flex items-start justify-between gap-2 mb-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="icon-box">
+                    <svg class="size-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>
+                  </span>
+                  <div class="min-w-0">
+                    <p class="font-semibold text-sm text-gray-800 dark:text-neutral-200">Support the lab</p>
+                    <p class="text-[11px] text-gray-500 dark:text-neutral-500">11 · Platform</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="showcase-badge showcase-badge--live"><span class="dot"></span>Live</span>
+                  <svg
+                  class="card-arrow shrink-0 size-4 text-gray-500 dark:text-neutral-400"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M7 17 17 7"></path>
+                  <path d="M7 7h10v10"></path>
+                </svg>
+                </div>
+              </div>
+              <p class="mt-2 text-sm text-gray-600 dark:text-neutral-400">
+                Donation page for the lab, with an embeddable widget that other PRCUISA sites load to accept support.
+              </p>
+              <div class="mt-3 flex flex-wrap items-center gap-1.5">
+                <span class="card-tag">Donations</span>
+                <span class="card-tag">Embed widget</span>
+              </div>
+              <span
+                class="card-url mt-3 inline-flex items-center gap-1 rounded-md border border-gray-200 px-2 py-1 text-[11px] font-medium text-gray-500 dark:border-neutral-700 dark:text-neutral-400"
+              >
+                donate.prcuisa.com
+              </span>
+            </a>
           </div>
 
-          <h3
-            class="mt-8 mb-1 flex flex-wrap items-center gap-2 font-semibold text-sm tracking-tight text-gray-800 dark:text-neutral-200 is-visible"
-            data-reveal=""
-          >
-            More Builds &amp; Experiments
-            <span class="count-pill">7 builds</span>
-          </h3>
-          <p class="mb-5 text-xs text-gray-500 dark:text-neutral-500 is-visible" data-reveal="">
-            Internal tools, works in progress and experiments. Cards with an arrow open the live site.
-          </p>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 stagger-group">
-            <div
-              class="card-lift p-4 border border-gray-200 rounded-xl dark:border-neutral-700 is-visible"
-              data-reveal=""
-              aria-label="PRCUISA Hub (coming soon)"
-            >
-              <div class="flex items-start justify-between gap-2 mb-2">
-                <div class="flex items-center gap-2.5 min-w-0">
-                  <span class="icon-box">
-                    <svg
-                      class="size-4"
-                      xmlns="http://www.w3.org/2000/svg"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
-                      <rect width="7" height="9" x="3" y="3" rx="1"></rect>
-                      <rect width="7" height="5" x="14" y="3" rx="1"></rect>
-                      <rect width="7" height="9" x="14" y="12" rx="1"></rect>
-                      <rect width="7" height="5" x="3" y="16" rx="1"></rect>
-                    </svg>
-                  </span>
-                  <p class="font-semibold text-sm text-gray-800 dark:text-neutral-200">
-                    PRCUISA Hub
-                  </p>
-                </div>
-                <span class="showcase-badge showcase-badge--soon shrink-0">Coming soon</span>
-              </div>
-              <p class="mt-2 text-sm text-gray-600 dark:text-neutral-400">
-                Unified workspace for business reporting, revenue/expense tracking, quotation
-                workflows, and shared internal tools. Covers user flows, access requirements, and
-                responsive interface design.
-              </p>
-              <div class="mt-3 flex flex-wrap items-center gap-1.5">
-                <span class="card-tag">Next.js</span>
-                <span class="card-tag">Supabase</span>
-                <span class="card-tag">Multi-tenant</span>
-              </div>
-              <span
-                class="mt-3 inline-flex items-center gap-1 rounded-md border border-amber-200 bg-amber-50 px-2 py-1 text-[11px] font-medium text-amber-700 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-300"
-              >
-                hub.prcuisa.com · soon
-              </span>
-            </div>
-            <a
-              href="https://prd.prcuisa.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="card-lift card-link p-4 border border-gray-200 rounded-xl dark:border-neutral-700 is-visible"
-              data-reveal=""
-              aria-label="Open PRD Workspace (opens in a new tab)"
-            >
-              <div class="flex items-start justify-between gap-2 mb-2">
-                <div class="flex items-center gap-2.5 min-w-0">
-                  <span class="icon-box">
-                    <svg
-                      class="size-4"
-                      xmlns="http://www.w3.org/2000/svg"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
-                      <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path>
-                      <path d="M14 2v4a2 2 0 0 0 2 2h4"></path>
-                      <path d="M10 9H8"></path>
-                      <path d="M16 13H8"></path>
-                      <path d="M16 17H8"></path>
-                    </svg>
-                  </span>
-                  <p class="font-semibold text-sm text-gray-800 dark:text-neutral-200">
-                    PRD Workspace
-                  </p>
-                </div>
-                <svg
-                  class="card-arrow shrink-0 size-4 text-gray-500 dark:text-neutral-400"
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="24"
-                  height="24"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M7 17 17 7"></path>
-                  <path d="M7 7h10v10"></path>
-                </svg>
-              </div>
-              <p class="mt-2 text-sm text-gray-600 dark:text-neutral-400">
-                Product requirement workspace for decomposing business requests into structured
-                PRDs, acceptance criteria, and handoff-ready specs between business, design, and
-                engineering.
-              </p>
-              <div class="mt-3 flex flex-wrap items-center gap-1.5">
-                <span class="card-tag">PRD</span>
-                <span class="card-tag">Documentation</span>
-                <span class="card-tag">Workflow</span>
-              </div>
-              <span
-                class="card-url mt-3 inline-flex items-center gap-1 rounded-md border border-gray-200 px-2 py-1 text-[11px] font-medium text-gray-500 dark:border-neutral-700 dark:text-neutral-400"
-              >
-                prd.prcuisa.com
-              </span>
-            </a>
-            <div
-              class="card-lift p-4 border border-gray-200 rounded-xl dark:border-neutral-700 is-visible"
-              data-reveal=""
-              aria-label="Automation & Reporting (coming soon)"
-            >
-              <div class="flex items-start justify-between gap-2 mb-2">
-                <div class="flex items-center gap-2.5 min-w-0">
-                  <span class="icon-box">
-                    <svg
-                      class="size-4"
-                      xmlns="http://www.w3.org/2000/svg"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
-                      <rect width="8" height="8" x="3" y="3" rx="2"></rect>
-                      <path d="M7 11v4a2 2 0 0 0 2 2h4"></path>
-                      <rect width="8" height="8" x="13" y="13" rx="2"></rect>
-                    </svg>
-                  </span>
-                  <p class="font-semibold text-sm text-gray-800 dark:text-neutral-200">
-                    Automation &amp; Reporting
-                  </p>
-                </div>
-                <span class="showcase-badge showcase-badge--soon shrink-0">Coming soon</span>
-              </div>
-              <p class="mt-2 text-sm text-gray-600 dark:text-neutral-400">
-                Telegram to Google Sheets to Looker Studio pipelines for operational transaction entry
-                and reporting, with n8n orchestration, webhook routing, and multi-channel
-                notifications.
-              </p>
-              <div class="mt-3 flex flex-wrap items-center gap-1.5">
-                <span class="card-tag">n8n</span>
-                <span class="card-tag">Webhooks</span>
-                <span class="card-tag">Looker Studio</span>
-              </div>
-              <span
-                class="mt-3 inline-flex items-center gap-1 rounded-md border border-amber-200 bg-amber-50 px-2 py-1 text-[11px] font-medium text-amber-700 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-300"
-              >
-                auto.prcuisa.com · soon
-              </span>
-            </div>
-            <div
-              class="card-lift p-4 border border-gray-200 rounded-xl dark:border-neutral-700 is-visible"
-              data-reveal=""
-              aria-label="AI & Connected Systems (coming soon)"
-            >
-              <div class="flex items-start justify-between gap-2 mb-2">
-                <div class="flex items-center gap-2.5 min-w-0">
-                  <span class="icon-box">
-                    <svg
-                      class="size-4"
-                      xmlns="http://www.w3.org/2000/svg"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
-                      <path
-                        d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"
-                      ></path>
-                      <path
-                        d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"
-                      ></path>
-                      <path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"></path>
-                    </svg>
-                  </span>
-                  <p class="font-semibold text-sm text-gray-800 dark:text-neutral-200">
-                    AI &amp; Connected Systems
-                  </p>
-                </div>
-                <span class="showcase-badge showcase-badge--soon shrink-0">Coming soon</span>
-              </div>
-              <p class="mt-2 text-sm text-gray-600 dark:text-neutral-400">
-                Prototypes for AI-assisted workflows and AI customer-service agent concepts,
-                alongside ESP32/MQTT smart-device integrations and connected operational solutions.
-              </p>
-              <div class="mt-3 flex flex-wrap items-center gap-1.5">
-                <span class="card-tag">AI Agents</span>
-                <span class="card-tag">ESP32</span>
-                <span class="card-tag">MQTT</span>
-              </div>
-              <span
-                class="mt-3 inline-flex items-center gap-1 rounded-md border border-amber-200 bg-amber-50 px-2 py-1 text-[11px] font-medium text-amber-700 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-300"
-              >
-                ai.prcuisa.com · soon
-              </span>
-            </div>
-            <a
-              href="https://ats.prcuisa.com/food-detective"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="card-lift card-link p-4 border border-gray-200 rounded-xl dark:border-neutral-700 is-visible"
-              data-reveal=""
-              aria-label="Open Food Detective (opens in a new tab)"
-            >
-              <div class="flex items-start justify-between gap-2 mb-2">
-                <div class="flex items-center gap-2.5 min-w-0">
-                  <span class="icon-box">
-                    <svg
-                      class="size-4"
-                      xmlns="http://www.w3.org/2000/svg"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
-                      <circle cx="11" cy="11" r="8"></circle>
-                      <path d="m21 21-4.3-4.3"></path>
-                    </svg>
-                  </span>
-                  <p class="font-semibold text-sm text-gray-800 dark:text-neutral-200">
-                    Food Detective
-                  </p>
-                </div>
-                <svg
-                  class="card-arrow shrink-0 size-4 text-gray-500 dark:text-neutral-400"
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="24"
-                  height="24"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M7 17 17 7"></path>
-                  <path d="M7 7h10v10"></path>
-                </svg>
-              </div>
-              <p class="mt-2 text-sm text-gray-600 dark:text-neutral-400">
-                Interactive browser-based food investigation game from ATS: players inspect
-                ingredients, nutrition clues, and food facts through a playful detective-style
-                interface.
-              </p>
-              <div class="mt-3 flex flex-wrap items-center gap-1.5">
-                <span class="card-tag">Game</span>
-                <span class="card-tag">HTML5</span>
-                <span class="card-tag">Learning</span>
-              </div>
-              <span
-                class="card-url mt-3 inline-flex items-center gap-1 rounded-md border border-gray-200 px-2 py-1 text-[11px] font-medium text-gray-500 dark:border-neutral-700 dark:text-neutral-400"
-              >
-                ats.prcuisa.com/food-detective
-              </span>
-            </a>
-            <a
-              href="https://agent.prcuisa.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="card-lift card-link p-4 border border-gray-200 rounded-xl dark:border-neutral-700 is-visible"
-              data-reveal=""
-              aria-label="Open Agent (opens in a new tab)"
-            >
-              <div class="flex items-start justify-between gap-2 mb-2">
-                <div class="flex items-center gap-2.5 min-w-0">
-                  <span class="icon-box">
-                    <svg
-                      class="size-4"
-                      xmlns="http://www.w3.org/2000/svg"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
-                      <rect width="18" height="10" x="3" y="11" rx="2"></rect>
-                      <circle cx="12" cy="5" r="2"></circle>
-                      <path d="M12 7v4"></path>
-                      <line x1="8" x2="8" y1="16" y2="16"></line>
-                      <line x1="16" x2="16" y1="16" y2="16"></line>
-                    </svg>
-                  </span>
-                  <p class="font-semibold text-sm text-gray-800 dark:text-neutral-200">Agent</p>
-                </div>
-                <svg
-                  class="card-arrow shrink-0 size-4 text-gray-500 dark:text-neutral-400"
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="24"
-                  height="24"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M7 17 17 7"></path>
-                  <path d="M7 7h10v10"></path>
-                </svg>
-              </div>
-              <p class="mt-2 text-sm text-gray-600 dark:text-neutral-400">
-                AI agent platform for building, orchestrating, and deploying multi-step AI workflows
-                with tool calling, memory management, and integration hooks for everyday business
-                tasks.
-              </p>
-              <div class="mt-3 flex flex-wrap items-center gap-1.5">
-                <span class="card-tag">AI Agents</span>
-                <span class="card-tag">Orchestration</span>
-                <span class="card-tag">Tool Calling</span>
-              </div>
-              <span
-                class="card-url mt-3 inline-flex items-center gap-1 rounded-md border border-gray-200 px-2 py-1 text-[11px] font-medium text-gray-500 dark:border-neutral-700 dark:text-neutral-400"
-              >
-                agent.prcuisa.com
-              </span>
-            </a>
-            <a
-              href="https://lab.prcuisa.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="card-lift card-link p-4 border border-gray-200 rounded-xl dark:border-neutral-700 sm:col-span-2 is-visible"
-              data-reveal=""
-              aria-label="Open Educational and Experimental Products (opens in a new tab)"
-            >
-              <div class="flex items-start justify-between gap-2 mb-2">
-                <div class="flex items-center gap-2.5 min-w-0">
-                  <span class="icon-box">
-                    <svg
-                      class="size-4"
-                      xmlns="http://www.w3.org/2000/svg"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
-                      <path
-                        d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"
-                      ></path>
-                      <path d="M6.453 15h11.094"></path>
-                      <path d="M8.5 2h7"></path>
-                    </svg>
-                  </span>
-                  <p class="font-semibold text-sm text-gray-800 dark:text-neutral-200">
-                    Educational &amp; Experimental Products
-                  </p>
-                </div>
-                <svg
-                  class="card-arrow shrink-0 size-4 text-gray-500 dark:text-neutral-400"
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="24"
-                  height="24"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M7 17 17 7"></path>
-                  <path d="M7 7h10v10"></path>
-                </svg>
-              </div>
-              <p class="mt-2 text-sm text-gray-600 dark:text-neutral-400">
-                Sandbox for interactive browser-based learning games, crypto-analysis dashboards,
-                and Telegram alert workflows, used to try product ideas before they get their own
-                build.
-              </p>
-              <div class="mt-3 flex flex-wrap items-center gap-1.5">
-                <span class="card-tag">Learning games</span>
-                <span class="card-tag">Dashboards</span>
-                <span class="card-tag">Telegram alerts</span>
-              </div>
-              <span
-                class="card-url mt-3 inline-flex items-center gap-1 rounded-md border border-gray-200 px-2 py-1 text-[11px] font-medium text-gray-500 dark:border-neutral-700 dark:text-neutral-400"
-              >
-                lab.prcuisa.com
-              </span>
-            </a>
+          <div class="mt-6 is-visible" data-reveal="">
+            <p class="stack-tags-label mb-1 text-xs font-semibold uppercase tracking-wide">Experiments &amp; labs</p>
+            <p class="mb-3 text-xs text-gray-500 dark:text-neutral-500">
+              Smaller builds made to learn: AI prototypes, Web3 studies, games and hardware tracks.
+              Rougher than the products above.
+            </p>
+            <ul class="exp-list">
+              <li class="exp-row">
+                <div class="exp-head"><a class="exp-link" href="https://agent.prcuisa.com" target="_blank" rel="noopener noreferrer">Agent PRCUISA</a><span class="exp-meta">AI · Demo</span></div>
+                <p class="text-sm text-gray-600 dark:text-neutral-400">A bilingual assistant that searches the web for current information.</p>
+              </li>
+              <li class="exp-row">
+                <div class="exp-head"><a class="exp-link" href="https://prd.prcuisa.com" target="_blank" rel="noopener noreferrer">PRD Studio</a><span class="exp-meta">AI · Demo</span></div>
+                <p class="text-sm text-gray-600 dark:text-neutral-400">AI-assisted product discovery that takes a rough idea through strategy to a structured PRD.</p>
+              </li>
+              <li class="exp-row">
+                <div class="exp-head"><a class="exp-link" href="https://submit.prcuisa.com" target="_blank" rel="noopener noreferrer">Solusi Bisnis</a><span class="exp-meta">Utilities · Demo</span></div>
+                <p class="text-sm text-gray-600 dark:text-neutral-400">Captures business needs and turns them into a PRD.</p>
+              </li>
+              <li class="exp-row">
+                <div class="exp-head"><span class="exp-name">Crawl</span><span class="exp-meta">Automation · No public build</span></div>
+                <p class="text-sm text-gray-600 dark:text-neutral-400">Crawling and scheduled jobs that collect data for other tools.</p>
+              </li>
+              <li class="exp-row">
+                <div class="exp-head"><a class="exp-link" href="https://ats.prcuisa.com/food-detective" target="_blank" rel="noopener noreferrer">Games Makanan Sehat</a><span class="exp-meta">Games · Demo</span></div>
+                <p class="text-sm text-gray-600 dark:text-neutral-400">A browser mini game around healthy food choices.</p>
+              </li>
+              <li class="exp-row">
+                <div class="exp-head"><a class="exp-link" href="https://web3-wallet-connect-balance-viewer.vercel.app" target="_blank" rel="noopener noreferrer">Wallet Connect + Balance Viewer</a><span class="exp-meta">Web3 · Demo</span></div>
+                <p class="text-sm text-gray-600 dark:text-neutral-400">Connect a Web3 wallet and read its balance.</p>
+              </li>
+              <li class="exp-row">
+                <div class="exp-head"><a class="exp-link" href="https://smart-contract-simple-storage.vercel.app" target="_blank" rel="noopener noreferrer">Smart Contract Simple Storage</a><span class="exp-meta">Web3 · Demo</span></div>
+                <p class="text-sm text-gray-600 dark:text-neutral-400">A minimal smart contract that stores and reads a value.</p>
+              </li>
+              <li class="exp-row">
+                <div class="exp-head"><a class="exp-link" href="https://github.com/prcuisa/Supply-Chain-Traceability" target="_blank" rel="noopener noreferrer">Supply Chain Traceability</a><span class="exp-meta">Web3 · Source</span></div>
+                <p class="text-sm text-gray-600 dark:text-neutral-400">Tracing goods through a supply chain on a shared ledger.</p>
+              </li>
+              <li class="exp-row">
+                <div class="exp-head"><a class="exp-link" href="https://github.com/prcuisa/Digital-Identity-Web3" target="_blank" rel="noopener noreferrer">Digital Identity Web3</a><span class="exp-meta">Web3 · Source</span></div>
+                <p class="text-sm text-gray-600 dark:text-neutral-400">Exploring self-owned digital identity on Web3.</p>
+              </li>
+              <li class="exp-row">
+                <div class="exp-head"><a class="exp-link" href="https://github.com/prcuisa/chat" target="_blank" rel="noopener noreferrer">Chat</a><span class="exp-meta">AI · Source</span></div>
+                <p class="text-sm text-gray-600 dark:text-neutral-400">A conversational interface experiment.</p>
+              </li>
+              <li class="exp-row">
+                <div class="exp-head"><a class="exp-link" href="https://github.com/prcuisa/Cyberpunk-Search-Engine" target="_blank" rel="noopener noreferrer">Cyberpunk Search Engine</a><span class="exp-meta">Web · Source</span></div>
+                <p class="text-sm text-gray-600 dark:text-neutral-400">A search interface study with a cyberpunk visual language.</p>
+              </li>
+              <li class="exp-row">
+                <div class="exp-head"><span class="exp-name">Sensor-to-dashboard</span><span class="exp-meta">Hardware &amp; IoT · No public build</span></div>
+                <p class="text-sm text-gray-600 dark:text-neutral-400">ESP32 and MQTT pipeline that brings sensor readings to a dashboard.</p>
+              </li>
+              <li class="exp-row">
+                <div class="exp-head"><span class="exp-name">Smart office automation</span><span class="exp-meta">Automation · No public build</span></div>
+                <p class="text-sm text-gray-600 dark:text-neutral-400">Connecting office devices, networking and workflows.</p>
+              </li>
+            </ul>
           </div>
         </div>
 
